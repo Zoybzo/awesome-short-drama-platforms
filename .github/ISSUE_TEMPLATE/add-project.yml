@@ -1,0 +1,96 @@
+name: 推荐项目 / Add a project
+description: 推荐一个短剧 / 漫剧制作端项目，或修正已有条目
+title: "[Add project] "
+labels:
+  - add-project
+body:
+  - type: markdown
+    attributes:
+      value: |
+        请尽量按 README 和 GitHub 元数据填写，方便维护者复核。不确定或 README 没写的字段请写「未注明」，不要猜测。
+  - type: input
+    id: project-name
+    attributes:
+      label: 项目名
+      description: 项目的展示名称
+      placeholder: 例如 Toonflow
+    validations:
+      required: true
+  - type: input
+    id: repo-url
+    attributes:
+      label: 仓库 URL
+      description: GitHub 仓库地址，请确认可以公开访问
+      placeholder: https://github.com/owner/repo
+    validations:
+      required: true
+  - type: dropdown
+    id: category
+    attributes:
+      label: 分类
+      description: 选择条目所属分类
+      options:
+        - platform（一站式 / 制作平台）
+        - base（后期 / 时间轴 / 合成基础件）
+        - voice（配音 / 口型）
+        - skill（Agent Skills）
+        - list（其他精选清单）
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: 一句话说明
+      description: 根据 README 写一句中文说明，英文版可附在备注里
+      placeholder: 这个项目是什么、覆盖制作流程的哪一段
+    validations:
+      required: true
+  - type: input
+    id: license
+    attributes:
+      label: License
+      description: 填写 GitHub API 的 SPDX，或仓库 LICENSE / README 中的许可；无法确定写「未声明」
+      placeholder: 例如 MIT、Apache-2.0、Elastic-2.0、未声明
+    validations:
+      required: true
+  - type: textarea
+    id: deployment
+    attributes:
+      label: 部署方式
+      description: 只写 README 明确写出的方式（Web / Docker / 桌面客户端 / CLI / 自部署等）；没写请填「未注明」
+      placeholder: 例如 Docker Compose 自托管
+    validations:
+      required: true
+  - type: textarea
+    id: collaboration
+    attributes:
+      label: 是否支持多人协作 / 审片（要求给 README 证据）
+      description: 请贴出 README 中明确提到多人 / 团队 / 审片 / 评论 / 实时协作的原文和链接；没有写请填「未注明」。Agent 多智能体协作不算多人协作。
+      placeholder: 原文摘录 + README 链接；没有请写「未注明」
+    validations:
+      required: true
+  - type: textarea
+    id: models
+    attributes:
+      label: 模型 / 离线要求
+      description: 按 README 原文概括模型接入方式（本地 Ollama / ComfyUI / 自带 API Key / OpenAI 兼容 / 内置离线引擎等）；没写请填「未注明」
+      placeholder: 例如 自带 API Key，支持 OpenAI 兼容接口
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: 备注
+      description: 其他需要说明的信息，例如 License 限制、预览版状态、英文一句话说明、改名情况
+      placeholder: 可选
+    validations:
+      required: false
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: 提交前自检
+      options:
+        - label: 我已打开仓库链接，确认不是 404、未归档且最近 12 个月内有推送
+          required: true
+        - label: 我已核对 README，部署、协作、模型字段没有凭猜测填写
+          required: true
