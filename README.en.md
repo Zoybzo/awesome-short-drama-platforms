@@ -139,4 +139,4 @@ PRs are welcome: edit `data/projects.json`, then run `node scripts/build_tables.
 
 ## License and disclaimer
 
-This list is released under [CC0-1.0](LICENSE). Star counts change over time; the tables reflect a 2026-12-20 snapshot. Feature descriptions are based on each repository's README and public information available on that date, and were not individually deployed or tested. Each project's own license and terms remain authoritative.
+This list is released under the [MIT + NO CLAUDE License (MITNC-1.0)](LICENSE). Star counts change over time; the tables reflect a 2026-12-20 snapshot. Feature descriptions are based on each repository's README and public information available on that date, and were not individually deployed or tested. Each project's own license and terms remain authoritative.
